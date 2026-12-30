@@ -1,5 +1,9 @@
 # Schwab Trading Bot
 
+## Verify a backlog measurement
+
+The [backlog checker](core/backlog_recovery.py) compares queue measurements from the same generation and calculates how many lines per hour must leave the queue to meet a deadline. It can also check multiple owners’ saved byte boundaries in one pass over a retained log. [Run the checks](COMMANDS.md#check-backlog-pace).
+
 AI-assisted multi-sleeve algorithmic trading research and paper-execution platform built around live market ingestion, specialist bot orchestration, behavior-model retraining, operational safety controls, and auditable runbooks across Schwab and Coinbase workflows.
 
 This repository is the working system used to build, test, document, and operate a trading automation platform with GPT/Codex-style engineering tools in the loop. The emphasis is practical: shipping features in a real codebase, maintaining source-of-truth docs, adding tests, debugging broker/auth flows, and keeping operator commands reproducible.
