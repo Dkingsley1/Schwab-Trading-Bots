@@ -253,12 +253,36 @@ def test_commands_hygiene_bot_authors_commands_surface_and_runbook(tmp_path: Pat
     assert 'refresh) print -r -- "Most Used" ;;' in runbook_text
     assert 'refresh) print -r -- "Live Feed Refreshes" ;;' not in runbook_text
     assert contract_payload["schema_version"] == commands_src.COMMAND_CONTRACT_SCHEMA_VERSION
-    assert contract_payload["entry_count"] == 195
+    assert contract_payload["entry_count"] == 196
     assert "### Review ten-pillar production excellence" in commands_text
     assert "./scripts/ops/opsctl.sh production-excellence --json" in commands_text
     assert "### Freeze or accept a production candidate" in commands_text
     assert "### Verify the durable live-order ledger" in commands_text
     assert contract_payload["contract_hash"] in commands_text
+
+
+def test_backlog_pace_command_survives_regeneration(tmp_path: Path) -> None:
+    project_root = tmp_path / "project"
+    _write_text(project_root / "COMMANDS.md", "# old\n")
+    commands_src.build_payload(project_root, apply=True)
+
+    commands_path = project_root / "COMMANDS.md"
+    first_render = commands_path.read_text(encoding="utf-8")
+    heading = "### Check backlog pace"
+    assert first_render.count(heading + "\n") == 1
+    assert "[Run the checks](COMMANDS.md#check-backlog-pace)" in (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    contract = json.loads((project_root / "governance" / "health" / "commands_contract_latest.json").read_text(encoding="utf-8"))
+    entries = [entry for entry in contract["entries"] if entry["title"] == "Check backlog pace"]
+    assert len(entries) == 1
+    assert entries[0]["section"] == "Status And Health"
+    assert "python3 -m core.backlog_recovery --deadline" in entries[0]["command_block"]
+    assert "governance/health/master_forward_paper_backlog_latest.json" in entries[0]["command_block"]
+    assert "python3 -m pytest -q tests/test_backlog_recovery.py" in first_render
+
+    second_pass = commands_src.build_payload(project_root, apply=True)
+    assert second_pass["overall_status"] == "ready"
+    assert second_pass["commands_changed"] is False
+    assert commands_path.read_text(encoding="utf-8") == first_render
 
 
 def test_infrastructure_autofix_bot_surfaces_commands_hygiene_plan_for_missing_runbook(tmp_path: Path) -> None:

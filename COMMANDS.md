@@ -1,22 +1,10 @@
 # Commands (Canonical)
 
-## Check backlog pace
-
-Run this from the repository root with a saved forward backlog report and a deadline with an explicit UTC offset.
-
-```sh
-python3 -m core.backlog_recovery --deadline '2027-01-01T00:00:00-05:00' < governance/health/master_forward_paper_backlog_latest.json
-```
-
-The command reads a local report from standard input. It prints aggregate counts and rates and never changes SQL, checkpoint files or trading permissions. Use a report produced by your own observer. A checkout contains no live observations. Exit code 2 indicates missing, malformed or expired evidence, or invalid arguments. A fresh measurement can still be behind pace. A zero for available sources leaves the excluded history unresolved.
-
-Run `python3 -m pytest -q tests/test_backlog_recovery.py` for the offline checks.
-
 Use these exact commands as the current source of truth.
 
 This file is generated from the curated operator inventory in `scripts/ops/commands_hygiene_bot.py`.
 Rebuild it with `./scripts/ops/opsctl.sh commands-hygiene --apply` after changing that inventory.
-Command contract hash: `ff7e8313139d3caf5ae302011ac7954dcd04554da9a96a9c75c5e8650a2d0049`.
+Command contract hash: `a176d293e6144ef4bcc68a683e234d69120573dc26f4680440c9b9b28a2feb44`.
 Command contract artifact: `governance/health/commands_contract_latest.json`.
 
 This file is intentionally trimmed down with Most Used pinned first and the remaining sections alphabetized by section and command title:
@@ -35,7 +23,7 @@ Fast search tokens: `start` `stop` `paper` `profitability` `soak` `halt` `auth` 
 
 Useful compound searches: `paper profitability`, `global halt`, `token refresh`, `livefeed heavy`, `storage prune`, `soak readiness`.
 
-Search coverage: `195` generated command entries from the current command contract.
+Search coverage: `196` generated command entries from the current command contract.
 
 <datalist id="command-search-index-options">
   <option value="Keep the Mac awake (Most Used)"></option>
@@ -181,6 +169,7 @@ Search coverage: `195` generated command entries from the current command contra
   <option value="Apply system architecture hardening (Status And Health)"></option>
   <option value="Audit the uniform whole-system hardening floor (Status And Health)"></option>
   <option value="Capture candidate-bound delayed-quote replay fills (Status And Health)"></option>
+  <option value="Check backlog pace (Status And Health)"></option>
   <option value="Coinbase API health (Status And Health)"></option>
   <option value="Deeper self-awareness intelligence layers (Status And Health)"></option>
   <option value="Docs, commands, and reporting intelligence (Status And Health)"></option>
@@ -236,7 +225,7 @@ Search coverage: `195` generated command entries from the current command contra
 </datalist>
 
 <details>
-<summary>Generated command search index (195 commands; rebuilt by commands-hygiene)</summary>
+<summary>Generated command search index (196 commands; rebuilt by commands-hygiene)</summary>
 
 Each row is generated from `governance/health/commands_contract_latest.json`, so added, removed, renamed, or cleaned-up commands change this index automatically.
 
@@ -383,6 +372,7 @@ Each row is generated from `governance/health/commands_contract_latest.json`, so
 - search-entry:67d8b4f85daf3e431e681c653ab5fa72c90517cc1d635b65ccc24fd06f541f71 section:`Status And Health` section_key:`status-and-health` title:Apply system architecture hardening title_key:`apply-system-architecture-hardening` opsctl:`system-architecture-hardening` scripts:`scripts/ops/opsctl.sh` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
 - search-entry:d874bd191993d030a957e4c95cd8e0398ab9bf1ebb4500921ca69af86cf4de47 section:`Status And Health` section_key:`status-and-health` title:Audit the uniform whole-system hardening floor title_key:`audit-the-uniform-whole-system-hardening-floor` opsctl:`uniform-hardening` scripts:`scripts/ops/opsctl.sh` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
 - search-entry:575a9fcddee9ccf1f11a91781f91c9bd517f2bdf9aa83ed2f35afbd9202b6a9a section:`Status And Health` section_key:`status-and-health` title:Capture candidate-bound delayed-quote replay fills title_key:`capture-candidate-bound-delayed-quote-replay-fills` opsctl:`market-replay-fill-capture` scripts:`scripts/ops/opsctl.sh` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
+- search-entry:6c16aaeb1ed01a7c001f3881db26538a5e9bc9a4e1477ba9d94e94f9b9dbc980 section:`Status And Health` section_key:`status-and-health` title:Check backlog pace title_key:`check-backlog-pace` opsctl:`none` scripts:`none` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
 - search-entry:f9437868e421148a7c1e2559aab72a0d323f1f8360c43ebeb1d35b30da449a42 section:`Status And Health` section_key:`status-and-health` title:Coinbase API health title_key:`coinbase-api-health` opsctl:`coinbase-api-health` scripts:`scripts/ops/opsctl.sh` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
 - search-entry:09cf953d33c1c2c51af8ddb9720af132cea3194741a0b6c46c87a25c79f1fab7 section:`Status And Health` section_key:`status-and-health` title:Deeper self-awareness intelligence layers title_key:`deeper-self-awareness-intelligence-layers` opsctl:`deeper-intelligence-layers` scripts:`scripts/ops/opsctl.sh` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
 - search-entry:2f0e9268604a8480a375e0753d1e5a598d4c3d85b4074cab4800bb561be986c3 section:`Status And Health` section_key:`status-and-health` title:Docs, commands, and reporting intelligence title_key:`docs-commands-and-reporting-intelligence` opsctl:`docs-reporting-intelligence` scripts:`scripts/ops/opsctl.sh` first_command:`cd /Users/dankingsley/PycharmProjects/schwab_trading_bot`
@@ -1668,6 +1658,16 @@ cd /Users/dankingsley/PycharmProjects/schwab_trading_bot
 Matches candidate paper executions only to later, high-quality broker-native market observations and routes immutable replay records into the independent-fill inbox.
 Previously captured rows are retained by immutable identity; recurring runs scan only date-relevant bounded tails for unmatched orders instead of rereading full decision history.
 This is conservative replay evidence, not a Schwab fill receipt, and it has no promotion or live-order authority.
+
+### Check backlog pace
+```bash
+cd /Users/dankingsley/PycharmProjects/schwab_trading_bot
+python3 -m core.backlog_recovery --deadline '2027-01-01T00:00:00-05:00' < governance/health/master_forward_paper_backlog_latest.json
+```
+
+Run this from the repository root with a saved forward backlog report and a deadline with an explicit UTC offset (replace the example deadline as needed).
+The command reads a local report from standard input. It prints aggregate counts and rates and never changes SQL, checkpoint files or trading permissions. Use a report produced by your own observer. A checkout contains no live observations. Exit code 2 indicates missing, malformed or expired evidence, or invalid arguments. A fresh measurement can still be behind pace. A zero for available sources leaves the excluded history unresolved.
+Run `python3 -m pytest -q tests/test_backlog_recovery.py` for the offline checks.
 
 ### Coinbase API health
 ```bash
