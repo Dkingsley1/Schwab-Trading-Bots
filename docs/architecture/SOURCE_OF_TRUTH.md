@@ -1,5 +1,11 @@
 # System Source Of Truth
 
+## Backlog evidence
+
+`core/backlog_recovery.py` owns the read-only checks for replay candidates and queue measurements. A candidate requires a closed source, the current checkpoint fingerprints and owner set, a matching saved prefix for each owner, and an empty primary at inspection. The caller provides the source allowlist, trusted checkpoint states and a stream that computes its digest as it reads. The caller must still verify file custody, check for conflicting writes under the writer lease, read back primary rows and publish a separate checkpoint.
+
+The pace calculation uses comparable observations from the same generation. It includes arrivals and deferred lines. After five minutes a measurement can only inform planning. The checker cannot clear missing history or authorize trading.
+
 This file is the top-level source-of-truth map for the Schwab trading bot. Each row names the canonical artifact to trust first, the generated evidence that verifies it, and the owner surface that should be edited when behavior changes.
 
 | Area | Canonical Source | Verification / Runtime Evidence | Edit Here First |

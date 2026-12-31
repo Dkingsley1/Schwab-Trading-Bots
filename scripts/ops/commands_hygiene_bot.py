@@ -1417,6 +1417,16 @@ def _commands_inventory(project_root: Path) -> list[dict[str, Any]]:
         ),
         _section(
             "Status And Health",
+            _command_entry(
+                project_root,
+                "Check backlog pace",
+                ["python3 -m core.backlog_recovery --deadline '2027-01-01T00:00:00-05:00' < governance/health/master_forward_paper_backlog_latest.json"],
+                notes=[
+                    "Run this from the repository root with a saved forward backlog report and a deadline with an explicit UTC offset (replace the example deadline as needed).",
+                    "The command reads a local report from standard input. It prints aggregate counts and rates and never changes SQL, checkpoint files or trading permissions. Use a report produced by your own observer. A checkout contains no live observations. Exit code 2 indicates missing, malformed or expired evidence, or invalid arguments. A fresh measurement can still be behind pace. A zero for available sources leaves the excluded history unresolved.",
+                    "Run `python3 -m pytest -q tests/test_backlog_recovery.py` for the offline checks.",
+                ],
+            ),
             _command_entry(project_root, "Runtime status", ["./scripts/ops/opsctl.sh status"]),
             _command_entry(project_root, "Health snapshot", ["./scripts/ops/opsctl.sh health"]),
             _command_entry(project_root, "Doctor", ["./scripts/ops/opsctl.sh doctor"]),
